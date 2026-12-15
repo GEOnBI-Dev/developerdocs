@@ -24,7 +24,7 @@ This is the whole integration, the same snippet the **Get code → JavaScript SD
 
 ```html
 <div id="geonbi-map" style="height:500px"></div>
-<script src="https://cmsgis.gpslands.com/sdk/embed.js"></script>
+<script src="https://app.example.com/sdk/embed.js"></script>
 <script>
   GeonbiEmbed.mount("#geonbi-map", {
     embedId: "emb_Ub3w3UvFtFqZ",
@@ -37,8 +37,8 @@ This is the whole integration, the same snippet the **Get code → JavaScript SD
 
 ### What happens
 
-1. `embed.js` loads from `https://cmsgis.gpslands.com`. The SDK uses that origin for the iframe and for every message.
-2. `mount` creates `<iframe src="https://cmsgis.gpslands.com/embed/emb_Ub3w3UvFtFqZ">` inside `#geonbi-map`. The embed page sends a CSP `frame-ancestors` header built from the embed's [allowed domains](../embedding/allowed-domains.md).
+1. `embed.js` loads from your GEOnBI address. The SDK uses that origin for the iframe and for every message.
+2. `mount` creates `<iframe src="https://app.example.com/embed/emb_Ub3w3UvFtFqZ">` inside `#geonbi-map`. The embed page sends a CSP `frame-ancestors` header built from the embed's [allowed domains](../embedding/allowed-domains.md).
 3. The SDK sends the key to the iframe with an `init` message, never in a URL. It repeats `init` every 250 ms until the page inside answers.
 4. The iframe calls [`POST /api/v1/embed/keys/session`](../api-reference/key-session.md) with the key, the embed id, and this page's origin. The API checks that the embed and the key are active, that the key covers the embed's map, and that this origin is allowed by **both**.
 5. The map loads and emits `ready`, and the `mount` promise resolves with an `EmbedMap`.
