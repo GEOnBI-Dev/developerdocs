@@ -24,7 +24,17 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build (with login gate)
+        env:
+          DOCS_AUTH_USERNAME: ${{ secrets.DOCS_AUTH_USERNAME }}
+          DOCS_AUTH_PASSWORD: ${{ secrets.DOCS_AUTH_PASSWORD }}
+        run: |
+          # Refuse to publish an ungated site if the secrets are missing.
+          if [ -z "$DOCS_AUTH_USERNAME" ] || [ -z "$DOCS_AUTH_PASSWORD" ]; then
+            echo "::error::Set DOCS_AUTH_USERNAME and DOCS_AUTH_PASSWORD in the repo's Actions secrets."
+            exit 1
+          fi
+          npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

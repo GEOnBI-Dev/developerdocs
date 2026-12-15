@@ -1,0 +1,78 @@
+---
+sidebar_position: 0
+title: Live demo
+description: A real GEOnBI map running inside this page through the Embed SDK.
+---
+
+import LiveEmbedDemo from '@site/src/components/LiveEmbedDemo';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Live demo
+
+The map below is a real [Share-dialog embed](../embedding/iframe-embeds.md). The [Embed SDK](./reference.md) mounts it in this page and unlocks it with a tenant API key. The panels under the map show the layers the SDK reports and the events the map sends back to this page. Pan or zoom the map to see `view:changed` events.
+
+<LiveEmbedDemo
+  origin="https://cmsgis.gpslands.com"
+  embedId="emb_Ub3w3UvFtFqZ"
+  apiKey="gk_live_7eHRPeN809Gjj0oYLuQ7quJKV2tYJltK"
+  height={500}
+/>
+
+## The code
+
+This is the whole integration, the same snippet the **Get code → JavaScript SDK** tab of the Share dialog gives you:
+
+```html
+<div id="geonbi-map" style="height:500px"></div>
+<script src="https://cmsgis.gpslands.com/sdk/embed.js"></script>
+<script>
+  GeonbiEmbed.mount("#geonbi-map", {
+    embedId: "emb_Ub3w3UvFtFqZ",
+    apiKey: "gk_live_7eHRPeN809Gjj0oYLuQ7quJKV2tYJltK", // your API key (gk_live_…)
+  });
+</script>
+```
+
+<a href={useBaseUrl('/demo/embed.html')} target="_blank" rel="noopener noreferrer">Open this snippet as a plain HTML page</a> (no framework, view the page source to copy it).
+
+### What happens
+
+1. `embed.js` loads from `https://cmsgis.gpslands.com`. The SDK uses that origin for the iframe and for every message.
+2. `mount` creates `<iframe src="https://cmsgis.gpslands.com/embed/emb_Ub3w3UvFtFqZ">` inside `#geonbi-map`. The embed page sends a CSP `frame-ancestors` header built from the embed's [allowed domains](../embedding/allowed-domains.md).
+3. The SDK sends the key to the iframe with an `init` message, never in a URL. It repeats `init` every 250 ms until the page inside answers.
+4. The iframe calls [`POST /api/v1/embed/keys/session`](../api-reference/key-session.md) with the key, the embed id, and this page's origin. The API checks that the embed and the key are active, that the key covers the embed's map, and that this origin is allowed by **both**.
+5. The map loads and emits `ready`, and the `mount` promise resolves with an `EmbedMap`.
+
+### Going further
+
+Keep the promise to drive the map from your page:
+
+```js
+const map = await GeonbiEmbed.mount('#geonbi-map', {
+  embedId: 'emb_Ub3w3UvFtFqZ',
+  apiKey: 'gk_live_…',
+});
+
+console.table(await map.getLayers());
+map.on('view:changed', ({ center, zoom }) => console.log(center, zoom));
+await map.flyTo([106.8456, -6.2088], 12);
+```
+
+An embed session is **view only**. `setLayerVisible` also needs the key's **Toggle layers** permission. To add or edit annotations, open the map by `mapId` with a key that has **Annotate**. See [Examples](./examples.md).
+
+## Use it on your own site
+
+The demo key and embed only allow the origins of this portal. On your site:
+
+1. Create your own embed in the map's **Share** dialog ([how](../getting-started/create-embed.md)) and copy its `emb_…` id.
+2. Get an API key from a tenant admin ([how](../getting-started/create-api-key.md)) that covers the same map.
+3. Add your site's origin to the allowed domains of **both** the embed and the key. For local testing, add `http://localhost:<port>` too.
+4. Replace the `src` host with your own GEOnBI address, and replace `embedId` and `apiKey`.
+
+:::info Why the key is visible in this page
+A `gk_live_…` key is a **browser key, not a secret**. Every visitor's browser receives it, whatever you do. It is safe because it only works from its allowed domains, only for its maps, and only with its permissions. See [Security model](../concepts/security-model.md).
+:::
+
+:::tip If the demo shows `forbidden`
+The page's origin is not in the allowed domains of the demo key or the demo embed. This happens when you run the portal locally (`http://localhost:3000`) or from a fork on another host. The map admin can add that origin to both lists.
+:::

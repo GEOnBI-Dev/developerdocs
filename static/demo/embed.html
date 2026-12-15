@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GEOnBI Embed SDK demo</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    header { padding: 12px 16px; border-bottom: 1px solid #ddd; }
+    #status { margin-left: 8px; color: #666; }
+  </style>
+</head>
+<body>
+  <header><strong>GEOnBI Embed SDK demo</strong><span id="status">Connecting…</span></header>
+
+  <div id="geonbi-map" style="height:500px"></div>
+  <script src="https://cmsgis.gpslands.com/sdk/embed.js"></script>
+  <script>
+    GeonbiEmbed.mount("#geonbi-map", {
+      embedId: "emb_Ub3w3UvFtFqZ",
+      apiKey: "gk_live_7eHRPeN809Gjj0oYLuQ7quJKV2tYJltK", // your API key (gk_live_…)
+    }).then(function (map) {
+      document.getElementById("status").textContent = "Ready";
+      map.on("view:changed", function (view) { console.log("view:changed", view); });
+    }).catch(function (err) {
+      document.getElementById("status").textContent = "Error: " + err.code + " (" + err.message + ")";
+    });
+  </script>
+</body>
+</html>

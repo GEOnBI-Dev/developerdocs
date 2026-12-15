@@ -1,0 +1,125 @@
+.demo {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+  margin-bottom: var(--ifm-leading);
+  background: var(--ifm-background-surface-color);
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  font-size: 0.875rem;
+}
+
+.badge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badgeLoading {
+  composes: badge;
+  background: var(--ifm-color-emphasis-200);
+}
+
+.badgeReady {
+  composes: badge;
+  background: var(--ifm-color-success-contrast-background);
+  color: var(--ifm-color-success-contrast-foreground);
+}
+
+.badgeError {
+  composes: badge;
+  background: var(--ifm-color-danger-contrast-background);
+  color: var(--ifm-color-danger-contrast-foreground);
+}
+
+.reload {
+  margin-left: auto;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: transparent;
+  color: inherit;
+  padding: 0.15rem 0.6rem;
+  cursor: pointer;
+}
+
+.reload:hover {
+  background: var(--ifm-color-emphasis-100);
+}
+
+.frame {
+  position: relative;
+}
+
+.mount {
+  width: 100%;
+  height: 100%;
+}
+
+.errorOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  background: var(--ifm-background-surface-color);
+}
+
+.errorOverlay p {
+  margin-bottom: 0.5rem;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+@media (max-width: 768px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  padding: 0.75rem;
+  min-width: 0;
+}
+
+.panel + .panel {
+  border-left: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.panel h4 {
+  margin-bottom: 0.5rem;
+}
+
+.layerList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  font-size: 0.875rem;
+}
+
+.log {
+  max-height: 180px;
+  overflow: auto;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.muted {
+  color: var(--ifm-color-emphasis-600);
+}

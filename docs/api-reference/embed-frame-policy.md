@@ -5,7 +5,7 @@ title: GET embeds/{embedId}/frame-policy
 
 # `GET /api/v1/embeds/{embedId}/frame-policy`
 
-Returns the frame policy for an iframe embed (`emb_…`). The web app calls this for every `/embed/{embedId}` document.
+Returns the frame policy for a Share-dialog embed (`emb_…`). The web app calls this for every `/embed/{embedId}` document, to set its CSP. It returns no map data: the map itself only opens after the [key session](./key-session.md) succeeds.
 
 **Auth:** anonymous. The embed id is public by design.
 

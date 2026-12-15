@@ -12,7 +12,7 @@ This puts a GEOnBI map on your page with the Embed SDK, lists its layers, and lo
 Ask a tenant admin to [create an API key](./create-api-key.md) that has:
 
 - your site's origin (for example `https://www.your-site.com`) under **Allowed domains**,
-- the map you want under **Maps**. The map must be **public**.
+- the map you want under **Maps** (or **All maps**). Private maps work too.
 - the permissions you need: **Toggle layers** and/or **Annotate**. View access is always included.
 
 You will receive a key like `gk_live_AbCd…` and the map's id (a GUID).
@@ -63,7 +63,7 @@ If you see an error, check:
 |---|---|
 | `unauthorized` | Wrong key, disabled key, or expired key |
 | `forbidden` | The page's origin is not in the key's **Allowed domains** (watch for `www.` and the port), or the key is missing a permission for the command you sent |
-| `not_found` | The map is not on the key, or it is no longer public |
+| `not_found` | The map is not covered by the key, or the embed is disabled or deleted |
 | `invalid` | Bad command payload, or the map did not respond within 20 s |
 
 ## Next steps

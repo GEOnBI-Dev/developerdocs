@@ -1,3 +1,4 @@
+import {pbkdf2Sync} from 'node:crypto';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
@@ -5,9 +6,24 @@ import type * as Preset from '@docusaurus/preset-classic';
 // GitHub Pages: https://<org>.github.io/<repo>/. For a custom domain, set `url` to it,
 // set `baseUrl` to '/', and add static/CNAME.
 const organizationName = 'GEOnBI-Dev';
-const projectName = 'geonbi-developer-portal';
+const projectName = 'developerdocs';
 const pagesHost = `https://${organizationName.toLowerCase()}.github.io`;
-const userGuideUrl = `${pagesHost}/geonbi-user-guide/`;
+const userGuideUrl = `${pagesHost}/userdocs/`;
+
+// Login gate. DOCS_AUTH_USERNAME / DOCS_AUTH_PASSWORD come from repo secrets at build time.
+// Only a PBKDF2 hash goes into the bundle, never the credentials. Unset = no gate (local dev).
+const authUser = process.env.DOCS_AUTH_USERNAME;
+const authPass = process.env.DOCS_AUTH_PASSWORD;
+const authSalt = 'geonbi-developerdocs';
+const authIterations = 210_000;
+const docsAuth =
+  authUser && authPass
+    ? {
+        salt: authSalt,
+        iterations: authIterations,
+        hash: pbkdf2Sync(`${authUser}:${authPass}`, authSalt, authIterations, 32, 'sha256').toString('hex'),
+      }
+    : null;
 
 const config: Config = {
   title: 'GEOnBI Developer Portal',
@@ -23,6 +39,8 @@ const config: Config = {
   organizationName,
   projectName,
   trailingSlash: false,
+  noIndex: docsAuth !== null,
+  customFields: {docsAuth},
 
   onBrokenLinks: 'throw',
   markdown: {
@@ -89,8 +107,10 @@ const config: Config = {
           title: 'Docs',
           items: [
             {label: 'Quickstart', to: '/getting-started/quickstart'},
+            {label: 'Live demo', to: '/sdk/live-demo'},
             {label: 'Embed SDK', to: '/sdk/reference'},
             {label: 'Message protocol', to: '/sdk/protocol'},
+            {label: 'Troubleshooting', to: '/troubleshooting'},
           ],
         },
         {

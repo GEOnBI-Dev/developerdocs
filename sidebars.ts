@@ -25,7 +25,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Embed SDK',
-      items: ['sdk/reference', 'sdk/protocol', 'sdk/examples'],
+      items: ['sdk/live-demo', 'sdk/reference', 'sdk/protocol', 'sdk/examples'],
     },
     {
       type: 'category',
@@ -42,6 +42,7 @@ const sidebars: SidebarsConfig = {
       label: 'Concepts',
       items: ['concepts/security-model', 'concepts/limits'],
     },
+    'troubleshooting',
   ],
 };
 

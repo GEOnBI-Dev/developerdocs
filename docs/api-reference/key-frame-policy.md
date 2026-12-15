@@ -14,7 +14,7 @@ Returns the origins allowed to frame an API-key embed of a map. The web app call
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `mapId` | GUID | ✅ | The map |
-| `key` | string | | A `gk_live_…` key. If present, the policy contains **that key's** domains. If absent (the SDK case, where the key arrives later by message), the policy is the union of the domains of every active key that lists the map. Each keyed request is still checked against its own key's domains. |
+| `key` | string | | A `gk_live_…` key. If present, the policy contains **that key's** domains. If absent (the SDK case, where the key arrives later by message), the policy is the union of the domains of every active key that covers the map (listed, or All maps). Each keyed request is still checked against its own key's domains. |
 
 ## Responses
 
@@ -31,4 +31,4 @@ Returns the origins allowed to frame an API-key embed of a map. The web app call
 | Status | `code` | When |
 |---|---|---|
 | 401 | `unauthorized` | `key` was given and is invalid, disabled, or expired |
-| 404 | `not_found` | The map is not on the key, or (without `key`) no active key lists the map |
+| 404 | `not_found` | The map is not covered by the key, or (without `key`) no active key covers the map |

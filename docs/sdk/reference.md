@@ -18,14 +18,15 @@ Creates the map iframe inside `target` and resolves when the map reports `ready`
 | Option | Type | Required | Description |
 |---|---|---|---|
 | `apiKey` | `string` | ✅ | Your `gk_live_…` key. It is sent to the iframe by `postMessage`, never in the URL. |
-| `mapId` | `string` | ✅ | The map's GUID. It must be one of the key's maps. |
+| `mapId` | `string` | one of | The map's GUID. The key must cover it (listed, or an All-maps key). |
+| `embedId` | `string` | one of | A Share-dialog embed (`emb_…`) instead of a bare map. The embed's layers and display options apply, and the session is view-only, plus layers if the key has **Toggle layers**. |
 | `user` | `{ id?: string; name?: string }` | | An optional label for the person using your page. GEOnBI does not verify it. |
 | `origin` | `string` | | Your GEOnBI origin. Defaults to the origin `embed.js` was loaded from. |
 | `height` | `string` | | CSS height of the iframe. Default `100%`, so give the container a height. |
 | `title` | `string` | | The iframe's accessible title. Default `"GeoNBI map"`. |
 | `timeoutMs` | `number` | | How long to wait for `ready`. Default `20000`. |
 
-`target` is a CSS selector or an element. `mount` throws synchronously if `apiKey` or `mapId` is missing or the target is not found. It **rejects** if the handshake fails (bad key, wrong domain, map not on the key) or times out. When it rejects, the iframe is removed.
+Pass exactly one of `mapId` or `embedId`. `target` is a CSS selector or an element. `mount` rejects at once if `apiKey` or both `mapId` and `embedId` are missing, or if the target is not found. It **rejects** if the handshake fails (bad key, wrong domain, map not on the key) or times out. When it rejects, the iframe is removed.
 
 ## `EmbedMap`
 
@@ -103,7 +104,7 @@ Events fire for changes made through the SDK **and** for changes the user makes 
 |---|---|
 | `unauthorized` | Missing, invalid, disabled, or expired key |
 | `forbidden` | The page's origin is not allowed, or the key lacks the command's permission |
-| `not_found` | The map is not on the key, not public, or does not exist |
+| `not_found` | The map is not covered by the key, the embed is disabled, expired or deleted, or the map does not exist |
 | `invalid` | Bad payload, unknown command, timeout, or the embed was destroyed |
 
 ## TypeScript
@@ -115,7 +116,7 @@ declare global {
   interface Window {
     GeonbiEmbed: {
       mount(target: string | HTMLElement, options: {
-        apiKey: string; mapId: string;
+        apiKey: string; mapId?: string; embedId?: string;
         user?: { id?: string; name?: string } | null;
         origin?: string; height?: string; title?: string; timeoutMs?: number;
       }): Promise<GeonbiMap>;
